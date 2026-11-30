@@ -1,14 +1,16 @@
 import { useRef, useEffect } from "react";
 
 import * as d3 from "d3";
+import clsx from "clsx";
 
 export default function BarChart(props) {
   // const chartRef = useRef(null);
 
   const groups = props.data.map((dataPoint) => dataPoint.code);
+  const lastIndex = groups.length - 1;
 
   // Define margins & bounds
-  const margin = { top: 30, right: 30, bottom: 30, left: 30 };
+  const margin = { top: -50, right: 30, bottom: 50, left: 55 };
   // Can we implement this through CSS instead?
   const boundsWidth = props.width - margin.right - margin.left;
   const boundsHeight = props.height - margin.top - margin.bottom;
@@ -24,7 +26,7 @@ export default function BarChart(props) {
   const max = d3.max(props.data.map((dataPoint) => dataPoint.value)) ?? 10;
   const scaleY = d3
     .scaleLinear()
-    .domain([max * 1.2, 0])
+    .domain([max * 1.5, 0])
     .range([0, boundsHeight]); // Axis goes from 0 to 200
 
   // Build the shapes
@@ -38,7 +40,10 @@ export default function BarChart(props) {
     return (
       <g key={index}>
         <rect
-          className="host-income-graph-bar"
+          className={clsx(
+            "host-income-graph-bar",
+            index - lastIndex >= -1 && "host-income-graph-bar-recent",
+          )}
           x={x}
           y={scaleY(dataPoint.value)}
           width={scaleX.bandwidth()}
@@ -47,9 +52,9 @@ export default function BarChart(props) {
         <text
           className="host-income-graph-label"
           x={x + scaleX.bandwidth() / 2}
-          y={boundsHeight + 10}
+          y={boundsHeight + 20}
         >
-          {dataPoint.longName}
+          {dataPoint.longName.substring(0, 2)}
         </text>
       </g>
     );
@@ -68,10 +73,10 @@ export default function BarChart(props) {
         />
         <text
           className="host-income-graph-line-label"
-          x={-10}
+          x={-40}
           y={scaleY(value)}
         >
-          {value}
+          {value === 0 ? `$${value / 1000}` : `$${value / 1000}k`}
         </text>
       </g>
     );
