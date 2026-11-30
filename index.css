@@ -808,6 +808,28 @@ footer {
     border-radius: 0.3125em;
 }
 
+/* -- Host Reviews -- */
+
+.host-reviews-container {
+    margin: 0 1.681875em;
+
+    color: #161616;
+}
+
+.host-reviews-header {
+    border: 1px solid red;
+}
+
+.host-star-chart-container {
+    border: 1px solid orange;
+    height: 10em;
+}
+
+.host-review-list {
+    border: 1px solid green;
+    height: 10em;
+}
+
 /*** 404 NOT FOUND PAGE ***/
 
 .not-found-container {
