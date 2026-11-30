@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
+import { useResize } from "../../hooks";
 import { getTransactions } from "../../api";
 
 import Error from "../../components/Error";
@@ -7,16 +8,14 @@ import PeriodDisplay from "../../components/decoration/PeriodDisplay";
 import BarChart from "../../components/data/BarChart";
 
 export default function Income() {
-  const [windowDims, setWindowDims] = useState({
-    width: window.innerWidth,
-    height: window.innerHeight,
-  });
   const [transactions, setTransactions] = useState(null);
   const [chartContObj, setChartContObj] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const chartContRef = useRef(null);
+
+  const windowSize = useResize();
 
   const dataPoints = getDataPoints(transactions);
 
@@ -68,24 +67,7 @@ export default function Income() {
     loadDimensions();
 
     return () => controller.abort();
-  }, [chartContRef.current, windowDims]);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    function handleResize() {
-      setWindowDims({
-        width: window.innerWidth,
-        height: window.innerHeight,
-      });
-    }
-
-    window.addEventListener("resize", handleResize);
-
-    return (_) => {
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
+  }, [chartContRef.current, windowSize]);
 
   function getDataPoints(data) {
     if (data) {
