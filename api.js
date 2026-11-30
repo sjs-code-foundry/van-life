@@ -50,3 +50,16 @@ export async function getTransactions() {
   const data = await res.json();
   return data.transactions;
 }
+
+export async function getReviews() {
+  const res = await fetch("/api/host/reviews");
+  if (!res.ok) {
+    throw {
+      message: "Failed to fetch transactions",
+      statusText: res.statusText,
+      status: res.status,
+    };
+  }
+  const data = await res.json();
+  return data.reviews;
+}

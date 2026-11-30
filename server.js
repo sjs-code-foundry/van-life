@@ -209,6 +209,23 @@ createServer({
       amount: 720,
       currency: "USD",
     });
+
+    server.create("review", {
+      id: "1",
+      hostId: "123",
+      date: "2022-12-01",
+      rating: 5,
+      name: "Elliot",
+      text: "The beach bum is such an awesome van! Such a comfortable trip. We had it for 2 weeks and there was not a single issue. Super clean when we picked it up and the host is very affable and understanding. Highly recommend!",
+    });
+    server.create("review", {
+      id: "2",
+      hostId: "123",
+      date: "2022-11-23",
+      rating: 5,
+      name: "Sandy",
+      text: "This is our third time using the Modest Explorer for our travels and we love it! No complaints, absolutely perfect!",
+    });
   },
 
   routes() {
@@ -243,6 +260,12 @@ createServer({
       // Hard-code the hostId for now
       const id = request.params.id;
       return schema.vans.where({ id, hostId: "123" });
+      // return new Response(400, {}, { error: "Error fetching data" });
+    });
+
+    this.get("/host/reviews", (schema, request) => {
+      // Hard-code the hostId for now
+      return schema.reviews.where({ hostId: "123" });
       // return new Response(400, {}, { error: "Error fetching data" });
     });
 
