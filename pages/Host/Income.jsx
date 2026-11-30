@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from "react";
 import { getTransactions } from "../../api";
 
 import Error from "../../components/Error";
+import PeriodDisplay from "../../components/decoration/PeriodDisplay";
 import BarChart from "../../components/data/BarChart";
 
 export default function Income() {
@@ -154,14 +155,6 @@ export default function Income() {
     } else {
       return { chartData: null, transactionList: null };
     }
-  }
-
-  function PeriodDisplay() {
-    return (
-      <p className="period-text">
-        Last <span className="period-duration">30 days</span>
-      </p>
-    );
   }
 
   function mapDataPoints(data) {
