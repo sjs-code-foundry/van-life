@@ -3,22 +3,11 @@ import { useRef, useEffect } from "react";
 import * as d3 from "d3";
 
 export default function BarChart(props) {
-  const chartRef = useRef(null);
-
-  useEffect(() => {
-    setTimeout(() => {
-      const chartStyle = getComputedStyle(chartRef.current);
-      console.log(chartStyle);
-
-      // if (chartRef.current === null) {
-      // Do stuff if not loaded yet
-      // }
-    });
-  }, []);
+  // const chartRef = useRef(null);
 
   const groups = props.data.map((dataPoint) => dataPoint.code);
 
-  // Define margins
+  // Define margins & bounds
   const margin = { top: 30, right: 30, bottom: 30, left: 30 };
   // Can we implement this through CSS instead?
   const boundsWidth = props.width - margin.right - margin.left;
@@ -91,7 +80,7 @@ export default function BarChart(props) {
 
   return (
     <div>
-      <svg width={props.width} height={props.height} ref={chartRef}>
+      <svg width={props.width} height={props.height}>
         <g
           width={boundsWidth}
           height={boundsHeight}

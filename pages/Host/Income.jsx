@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 
 import { getTransactions } from "../../api";
 
@@ -7,9 +7,13 @@ import BarChart from "../../components/data/BarChart";
 
 export default function Income() {
   const [transactions, setTransactions] = useState(null);
+  const [chartContObj, setChartContObj] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   // console.log(transactions);
+  console.log(chartContObj);
+
+  const chartContRef = useRef(null);
 
   const dataPoints = getDataPoints(transactions);
   console.log(dataPoints);
@@ -34,10 +38,38 @@ export default function Income() {
     return () => controller.abort();
   }, []);
 
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadDimensions() {
+      try {
+        setTimeout(() => {
+          const chartContStyle = getComputedStyle(chartContRef.current);
+
+          function getNum(str) {
+            // Snip px off end
+            const numStr = str.slice(0, -2);
+            // Convert to number
+            return Number(numStr);
+          }
+
+          setChartContObj({
+            width: getNum(chartContStyle.width),
+            height: getNum(chartContStyle.height),
+          });
+        }, 1000);
+      } catch (err) {
+        setError(err);
+      }
+    }
+
+    loadDimensions();
+
+    return () => controller.abort();
+  }, [chartContRef.current]);
+
   function getDataPoints(data) {
     if (data) {
-      console.log("Transaction data processed");
-
       function groupTransactionsByMonth() {
         let arr = [];
 
@@ -117,7 +149,6 @@ export default function Income() {
       });
 
       const recentEls = sortedData.map((dp, index) => {
-        console.log(dp);
         return (
           <div key={index} className="host-income-recents-datapoint">
             <h3>${dp.amount}</h3>
@@ -152,8 +183,14 @@ export default function Income() {
       <h1>Income</h1>
       <PeriodDisplay />
       <h2 className="host-period-total">$2260</h2>
-      <div className="host-income-graph-container">
-        <BarChart width={400} height={400} data={dataPoints.chartData} />
+      <div className="host-income-graph-container" ref={chartContRef}>
+        {chartContObj && (
+          <BarChart
+            width={chartContObj.width}
+            height={chartContObj.height}
+            data={dataPoints.chartData}
+          />
+        )}
       </div>
       <div className="host-income-recents-header">
         <h2>Your transactions (x)</h2>
