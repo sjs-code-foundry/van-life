@@ -6,6 +6,10 @@ import Error from "../../components/Error";
 import BarChart from "../../components/data/BarChart";
 
 export default function Income() {
+  const [windowDims, setWindowDims] = useState({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
   const [transactions, setTransactions] = useState(null);
   const [chartContObj, setChartContObj] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -14,7 +18,6 @@ export default function Income() {
   const chartContRef = useRef(null);
 
   const dataPoints = getDataPoints(transactions);
-  console.log(dataPoints);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -64,7 +67,24 @@ export default function Income() {
     loadDimensions();
 
     return () => controller.abort();
-  }, [chartContRef.current]);
+  }, [chartContRef.current, windowDims]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    function handleResize() {
+      setWindowDims({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    }
+
+    window.addEventListener("resize", handleResize);
+
+    return (_) => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
 
   function getDataPoints(data) {
     if (data) {
@@ -170,9 +190,6 @@ export default function Income() {
       return <p>No Transactions.</p>;
     }
   }
-
-  // Implement Bar Chart:
-  // https://www.react-graph-gallery.com/barplot
 
   if (loading) {
     return (
