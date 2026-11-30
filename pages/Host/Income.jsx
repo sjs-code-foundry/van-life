@@ -10,8 +10,6 @@ export default function Income() {
   const [chartContObj, setChartContObj] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  // console.log(transactions);
-  console.log(chartContObj);
 
   const chartContRef = useRef(null);
 
@@ -74,7 +72,13 @@ export default function Income() {
         let arr = [];
 
         for (let i in data) {
-          const monthCode = Temporal.PlainDate.from(data[i].date).monthCode;
+          const date = Temporal.PlainDate.from(data[i].date);
+
+          const monthCode = date.monthCode;
+          const monthStr = date.toLocaleString("en-US", {
+            calendar: date.calendarId,
+            month: "long",
+          });
 
           if (
             arr.some((month) => {
@@ -91,7 +95,11 @@ export default function Income() {
             arr = updatedArr;
           } else {
             // If month doesn't exist, add month along with transaction value
-            arr.push({ code: monthCode, value: data[i].amount });
+            arr.push({
+              code: monthCode,
+              longName: monthStr,
+              value: data[i].amount,
+            });
           }
         }
         return arr;

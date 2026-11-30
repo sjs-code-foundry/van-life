@@ -49,8 +49,7 @@ export default function BarChart(props) {
           x={x + scaleX.bandwidth() / 2}
           y={boundsHeight + 10}
         >
-          {/* Use Temporal to convert into month name */}
-          {dataPoint.code}
+          {dataPoint.longName}
         </text>
       </g>
     );
