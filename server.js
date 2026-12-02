@@ -226,6 +226,22 @@ createServer({
       name: "Sandy",
       text: "This is our third time using the Modest Explorer for our travels and we love it! No complaints, absolutely perfect!",
     });
+    server.create("review", {
+      id: "3",
+      hostId: "123",
+      date: "2022-11-14",
+      rating: 3,
+      name: "Dave Lister",
+      text: "Toilet was destroyed, took me a day to clean.  Otherwise, good enough.",
+    });
+    server.create("review", {
+      id: "4",
+      hostId: "123",
+      date: "2022-11-01",
+      rating: 1,
+      name: "Kilroy",
+      text: "This review exists only to prove the date filtering works.  If you can see it, get that working!",
+    });
   },
 
   routes() {

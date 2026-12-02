@@ -48,7 +48,7 @@ export default function Reviews() {
     return sumOfRatings / length;
   }
 
-  console.log(getRating(reviews));
+  // console.log(getRating(reviews));
 
   if (loading) {
     return (
