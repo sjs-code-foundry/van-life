@@ -50,6 +50,40 @@ export default function Reviews() {
 
   // console.log(getRating(reviews));
 
+  function getRatingColumns(data) {
+    let ratingColumns = {
+      five: 0,
+      four: 0,
+      three: 0,
+      two: 0,
+      one: 0,
+    };
+
+    for (let i in data) {
+      switch (data[i].rating) {
+        case 5:
+          ratingColumns.five += 1;
+          break;
+        case 4:
+          ratingColumns.four += 1;
+          break;
+        case 3:
+          ratingColumns.three += 1;
+          break;
+        case 2:
+          ratingColumns.two += 1;
+          break;
+        case 1:
+          ratingColumns.one += 1;
+          break;
+      }
+    }
+
+    return ratingColumns;
+  }
+
+  // console.log(getRatingColumns(reviews));
+
   if (loading) {
     return (
       <div className="host-reviews-container">
