@@ -817,7 +817,21 @@ footer {
 }
 
 .host-reviews-header {
+    padding: 2.5em 0 2em 0;
+    vertical-align: bottom;
+
     border: 1px solid red;
+}
+
+.host-reviews-header > h1,
+.host-reviews-header > .period-text,
+.host-reviews-header > .period-text > p {
+    display: inline;
+    margin: 0;
+}
+
+.host-reviews-header > .period-text {
+    margin-left: 1em;
 }
 
 .host-star-chart-container {
