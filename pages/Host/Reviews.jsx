@@ -37,6 +37,19 @@ export default function Reviews() {
     return () => controller.abort();
   }, []);
 
+  function getRating(data) {
+    const length = data.length;
+    let sumOfRatings = 0;
+
+    for (let i in data) {
+      sumOfRatings += data[i].rating;
+    }
+
+    return sumOfRatings / length;
+  }
+
+  console.log(getRating(reviews));
+
   if (loading) {
     return (
       <div className="host-reviews-container">
