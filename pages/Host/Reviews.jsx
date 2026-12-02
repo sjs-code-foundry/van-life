@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useRef, useEffect } from "react";
 
-import { useResize } from "../../hooks";
+import { useResize, useChartResize } from "../../hooks";
 import { getReviews } from "../../api";
 
 import Error from "../../components/Error";
@@ -12,8 +12,10 @@ export default function Reviews() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const windowSize = useResize();
-  // console.log(windowSize);
+  const chartContRef = useRef(null);
+
+  const chartDims = useChartResize(chartContRef);
+  console.log(chartDims);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -53,7 +55,8 @@ export default function Reviews() {
         <h1>Your reviews</h1>
         <PeriodDisplay />
       </div>
-      <div className="host-star-chart-container"></div>
+      <div className="host-rating-container"></div>
+      <div className="host-star-chart-container" ref={chartContRef}></div>
       <div className="host-review-list"></div>
     </div>
   );

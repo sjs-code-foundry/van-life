@@ -834,6 +834,11 @@ footer {
     margin-left: 1em;
 }
 
+.host-rating-container {
+    border: 1px solid grey;
+    height: 3em;
+}
+
 .host-star-chart-container {
     border: 1px solid orange;
     height: 10em;

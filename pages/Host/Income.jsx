@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 
-import { useResize } from "../../hooks";
+import { useChartResize } from "../../hooks";
 import { getTransactions } from "../../api";
 
 import Error from "../../components/Error";
@@ -9,13 +9,12 @@ import BarChart from "../../components/data/BarChart";
 
 export default function Income() {
   const [transactions, setTransactions] = useState(null);
-  const [chartContObj, setChartContObj] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   const chartContRef = useRef(null);
 
-  const windowSize = useResize();
+  const chartDims = useChartResize(chartContRef);
 
   const dataPoints = getDataPoints(transactions);
 
@@ -38,36 +37,6 @@ export default function Income() {
 
     return () => controller.abort();
   }, []);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadDimensions() {
-      try {
-        setTimeout(() => {
-          const chartContStyle = getComputedStyle(chartContRef.current);
-
-          function getNum(str) {
-            // Snip px off end
-            const numStr = str.slice(0, -2);
-            // Convert to number
-            return Number(numStr);
-          }
-
-          setChartContObj({
-            width: getNum(chartContStyle.width),
-            height: getNum(chartContStyle.height),
-          });
-        }, 1000);
-      } catch (err) {
-        setError(err);
-      }
-    }
-
-    loadDimensions();
-
-    return () => controller.abort();
-  }, [chartContRef.current, windowSize]);
 
   function getDataPoints(data) {
     if (data) {
@@ -184,10 +153,10 @@ export default function Income() {
       <PeriodDisplay />
       <h2 className="host-period-total">$2260</h2>
       <div className="host-income-graph-container" ref={chartContRef}>
-        {chartContObj && (
+        {chartDims && (
           <BarChart
-            width={chartContObj.width}
-            height={chartContObj.height}
+            width={chartDims.width}
+            height={chartDims.height}
             data={dataPoints.chartData}
           />
         )}
