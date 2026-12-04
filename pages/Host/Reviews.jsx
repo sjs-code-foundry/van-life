@@ -5,6 +5,7 @@ import { getReviews } from "../../api";
 
 import Error from "../../components/Error";
 import PeriodDisplay from "../../components/decoration/PeriodDisplay";
+import RatingsChart from "../../components/data/RatingsChart";
 
 export default function Reviews() {
   const [reviews, setReviews] = useState(null);
@@ -15,7 +16,10 @@ export default function Reviews() {
   const chartContRef = useRef(null);
 
   const chartDims = useChartResize(chartContRef);
-  console.log(chartDims);
+  // console.log(chartDims);
+
+  const dataPoints = getDatapoints(reviews);
+  // console.log(dataPoints);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -37,50 +41,58 @@ export default function Reviews() {
     return () => controller.abort();
   }, []);
 
-  function getRating(data) {
-    const length = data.length;
-    let sumOfRatings = 0;
+  function getDatapoints(data) {
+    console.log(data);
+    if (data) {
+      function getRating() {
+        const length = data.length;
+        let sumOfRatings = 0;
 
-    for (let i in data) {
-      sumOfRatings += data[i].rating;
+        for (let i in data) {
+          sumOfRatings += data[i].rating;
+        }
+
+        return sumOfRatings / length;
+      }
+
+      function getRatingColumns() {
+        let ratingColumns = {
+          five: 0,
+          four: 0,
+          three: 0,
+          two: 0,
+          one: 0,
+        };
+
+        for (let i in data) {
+          switch (data[i].rating) {
+            case 5:
+              ratingColumns.five += 1;
+              break;
+            case 4:
+              ratingColumns.four += 1;
+              break;
+            case 3:
+              ratingColumns.three += 1;
+              break;
+            case 2:
+              ratingColumns.two += 1;
+              break;
+            case 1:
+              ratingColumns.one += 1;
+              break;
+          }
+        }
+
+        return ratingColumns;
+      }
+      return { rating: getRating(), columns: getRatingColumns() };
+    } else {
+      return { rating: null, columns: null };
     }
-
-    return sumOfRatings / length;
   }
 
   // console.log(getRating(reviews));
-
-  function getRatingColumns(data) {
-    let ratingColumns = {
-      five: 0,
-      four: 0,
-      three: 0,
-      two: 0,
-      one: 0,
-    };
-
-    for (let i in data) {
-      switch (data[i].rating) {
-        case 5:
-          ratingColumns.five += 1;
-          break;
-        case 4:
-          ratingColumns.four += 1;
-          break;
-        case 3:
-          ratingColumns.three += 1;
-          break;
-        case 2:
-          ratingColumns.two += 1;
-          break;
-        case 1:
-          ratingColumns.one += 1;
-          break;
-      }
-    }
-
-    return ratingColumns;
-  }
 
   // console.log(getRatingColumns(reviews));
 
@@ -103,7 +115,9 @@ export default function Reviews() {
         <PeriodDisplay />
       </div>
       <div className="host-rating-container"></div>
-      <div className="host-star-chart-container" ref={chartContRef}></div>
+      <div className="host-star-chart-container" ref={chartContRef}>
+        <RatingsChart data={dataPoints} />
+      </div>
       <div className="host-review-list"></div>
     </div>
   );
