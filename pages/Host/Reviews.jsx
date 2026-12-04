@@ -56,30 +56,30 @@ export default function Reviews() {
       }
 
       function getRatingColumns() {
-        let ratingColumns = {
-          five: 0,
-          four: 0,
-          three: 0,
-          two: 0,
-          one: 0,
-        };
+        let ratingColumns = [
+          { rating: "5 Stars", value: 0 },
+          { rating: "4 Stars", value: 0 },
+          { rating: "3 Stars", value: 0 },
+          { rating: "2 Stars", value: 0 },
+          { rating: "1 Star", value: 0 },
+        ];
 
         for (let i in data) {
           switch (data[i].rating) {
             case 5:
-              ratingColumns.five += 1;
+              ratingColumns[0].value += 1;
               break;
             case 4:
-              ratingColumns.four += 1;
+              ratingColumns[1].value += 1;
               break;
             case 3:
-              ratingColumns.three += 1;
+              ratingColumns[2].value += 1;
               break;
             case 2:
-              ratingColumns.two += 1;
+              ratingColumns[3].value += 1;
               break;
             case 1:
-              ratingColumns.one += 1;
+              ratingColumns[4].value += 1;
               break;
           }
         }
@@ -116,7 +116,7 @@ export default function Reviews() {
       </div>
       <div className="host-rating-container"></div>
       <div className="host-star-chart-container" ref={chartContRef}>
-        <RatingsChart data={dataPoints} />
+        <RatingsChart data={dataPoints.columns} />
       </div>
       <div className="host-review-list"></div>
     </div>
