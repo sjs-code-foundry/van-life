@@ -16,10 +16,8 @@ export default function Reviews() {
   const chartContRef = useRef(null);
 
   const chartDims = useChartResize(chartContRef);
-  // console.log(chartDims);
 
   const dataPoints = getDatapoints(reviews);
-  // console.log(dataPoints);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -42,7 +40,6 @@ export default function Reviews() {
   }, []);
 
   function getDatapoints(data) {
-    console.log(data);
     if (data) {
       function getRating() {
         const length = data.length;
@@ -92,10 +89,6 @@ export default function Reviews() {
     }
   }
 
-  // console.log(getRating(reviews));
-
-  // console.log(getRatingColumns(reviews));
-
   if (loading) {
     return (
       <div className="host-reviews-container">
@@ -116,7 +109,13 @@ export default function Reviews() {
       </div>
       <div className="host-rating-container"></div>
       <div className="host-star-chart-container" ref={chartContRef}>
-        <RatingsChart data={dataPoints.columns} />
+        {chartDims && (
+          <RatingsChart
+            width={chartDims.width}
+            height={chartDims.height}
+            data={dataPoints.columns}
+          />
+        )}
       </div>
       <div className="host-review-list"></div>
     </div>
