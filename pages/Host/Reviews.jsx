@@ -141,7 +141,7 @@ export default function Reviews() {
         <PeriodDisplay />
       </div>
       <div className="host-rating-container">
-        <h1>{dataPoints.rating.toFixed(1)}</h1>
+        <h1>{dataPoints > 0 ? dataPoints.rating.toFixed(1) : 0}</h1>
         <svg
           width="21"
           height="18"
@@ -166,6 +166,7 @@ export default function Reviews() {
           />
         )}
       </div>
+      <h2>Reviews ({reviews ? reviews.length : 0})</h2>
       <div className="host-review-list">{mapReviews(reviews)}</div>
     </div>
   );
