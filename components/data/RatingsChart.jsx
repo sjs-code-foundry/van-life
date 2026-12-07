@@ -17,7 +17,7 @@ export default function RatingsChart(props) {
   const percentages = getPercentages(props.data);
 
   // Define margins and bounds
-  const margin = { top: 30, right: 50, bottom: 30, left: 60 };
+  const margin = { top: 0, right: 50, bottom: 0, left: 60 };
   const boundsWidth = props.width - margin.right - margin.left;
   const boundsHeight = props.height - margin.top - margin.bottom;
 
@@ -30,7 +30,7 @@ export default function RatingsChart(props) {
       .scaleBand()
       .domain(percentages.map((d) => d.rating))
       .range([0, boundsHeight])
-      .padding(0.2);
+      .padding(0.8);
 
     return {
       xScale: x,
@@ -46,11 +46,10 @@ export default function RatingsChart(props) {
         return (
           <g key={d.rating} transform={`translate(0, ${yPos})`}>
             <text
+              className="host-star-chart-label"
               x={-10}
               dy="0.32em"
               textAnchor="end"
-              fontSize={12}
-              fill="#475569"
             >
               {d.rating}
             </text>
@@ -66,7 +65,12 @@ export default function RatingsChart(props) {
         const yPos = (yScale(d.rating) || 0) + yScale.bandwidth() / 2;
         return (
           <g key={d.rating} transform={`translate(0, ${yPos})`}>
-            <text x={xScale(100) + 10} dy="0.32em" fontSize={12} fill="#475569">
+            <text
+              className="host-star-chart-label"
+              x={xScale(100) + 10}
+              dy="0.32em"
+              textAnchor="start"
+            >
               {d.percent}%
             </text>
           </g>
@@ -79,11 +83,11 @@ export default function RatingsChart(props) {
   const horizontalBars = percentages.map((d) => (
     <rect
       key={d.rating}
+      className="host-star-chart-track"
       x={0}
       y={yScale(d.rating)}
       width={xScale(100)}
       height={yScale.bandwidth()}
-      fill="#b9b9b9"
       rx={3}
     />
   ));
@@ -92,11 +96,11 @@ export default function RatingsChart(props) {
   const dataBars = percentages.map((d) => (
     <rect
       key={d.rating}
+      className="host-star-chart-bar"
       x={0}
       y={yScale(d.rating)}
       width={xScale(d.percent)}
       height={yScale.bandwidth()}
-      fill="#3b82f6"
       rx={3}
     />
   ));

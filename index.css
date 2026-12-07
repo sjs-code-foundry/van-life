@@ -841,7 +841,23 @@ footer {
 
 .host-star-chart-container {
     border: 1px solid orange;
-    height: 30em;
+    height: 10em;
+}
+
+.host-star-chart-label {
+    fill: #4d4d4d;
+    /* ^^^ Used for text element in d3 instead of color */
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.43125em;
+}
+
+.host-star-chart-bar {
+    fill: #ff8c38;
+}
+
+.host-star-chart-track {
+    fill: #b9b9b9;
 }
 
 .host-review-list {
