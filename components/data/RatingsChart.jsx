@@ -71,7 +71,7 @@ export default function RatingsChart(props) {
               dy="0.32em"
               textAnchor="start"
             >
-              {d.percent}%
+              {Math.round(d.percent * 10) / 10}%
             </text>
           </g>
         );
