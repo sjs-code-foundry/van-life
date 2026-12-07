@@ -210,46 +210,46 @@ createServer({
       currency: "USD",
     });
 
-    // server.create("review", {
-    //   id: "1",
-    //   hostId: "123",
-    //   date: "2022-12-01",
-    //   rating: 5,
-    //   name: "Elliot",
-    //   text: "The beach bum is such an awesome van! Such a comfortable trip. We had it for 2 weeks and there was not a single issue. Super clean when we picked it up and the host is very affable and understanding. Highly recommend!",
-    // });
-    // server.create("review", {
-    //   id: "2",
-    //   hostId: "123",
-    //   date: "2022-11-23",
-    //   rating: 5,
-    //   name: "Sandy",
-    //   text: "This is our third time using the Modest Explorer for our travels and we love it! No complaints, absolutely perfect!",
-    // });
-    // server.create("review", {
-    //   id: "3",
-    //   hostId: "123",
-    //   date: "2022-11-14",
-    //   rating: 3,
-    //   name: "Dave Lister",
-    //   text: "Toilet was destroyed, took me a day to clean.  Otherwise, good enough.",
-    // });
-    // server.create("review", {
-    //   id: "4",
-    //   hostId: "123",
-    //   date: "2022-11-01",
-    //   rating: 1,
-    //   name: "Kilroy",
-    //   text: "This review exists only to prove the date filtering works.  If you can see it, get that working!",
-    // });
-    // server.create("review", {
-    //   id: "5",
-    //   hostId: "123",
-    //   date: "2022-11-29",
-    //   rating: 4,
-    //   name: "Kilroy",
-    //   text: "This review validates the sorting function.  Well done if you can see it!",
-    // });
+    server.create("review", {
+      id: "1",
+      hostId: "123",
+      date: "2022-12-01",
+      rating: 5,
+      name: "Elliot",
+      text: "The beach bum is such an awesome van! Such a comfortable trip. We had it for 2 weeks and there was not a single issue. Super clean when we picked it up and the host is very affable and understanding. Highly recommend!",
+    });
+    server.create("review", {
+      id: "2",
+      hostId: "123",
+      date: "2022-11-23",
+      rating: 5,
+      name: "Sandy",
+      text: "This is our third time using the Modest Explorer for our travels and we love it! No complaints, absolutely perfect!",
+    });
+    server.create("review", {
+      id: "3",
+      hostId: "123",
+      date: "2022-11-14",
+      rating: 3,
+      name: "Dave Lister",
+      text: "Toilet was destroyed, took me a day to clean.  Otherwise, good enough.",
+    });
+    server.create("review", {
+      id: "4",
+      hostId: "123",
+      date: "2022-11-01",
+      rating: 1,
+      name: "Kilroy",
+      text: "This review exists only to prove the date filtering works.  If you can see it, get that working!",
+    });
+    server.create("review", {
+      id: "5",
+      hostId: "123",
+      date: "2022-11-29",
+      rating: 4,
+      name: "Kilroy",
+      text: "This review validates the sorting function.  Well done if you can see it!",
+    });
   },
 
   routes() {
