@@ -4,10 +4,7 @@ export default function StarDisplay(props) {
   function Star(props) {
     return (
       <svg
-        className={clsx(
-          "host-review-list-star",
-          !props.lit && "host-review-list-star-blank",
-        )}
+        className={clsx(!props.lit && "host-review-list-star-blank")}
         width="24"
         height="24"
         viewBox="0 0 24 24"
