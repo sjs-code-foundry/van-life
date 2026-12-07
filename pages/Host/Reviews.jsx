@@ -107,11 +107,11 @@ export default function Reviews() {
           <div key={index}>
             {/* <p>Stars go here: {review.rating}</p>*/}
             <StarDisplay rating={review.rating} />
-            <div>
-              <p>{review.name}</p>
-              <p>{review.date}</p>
+            <div className="host-review-list-name-line">
+              <p className="host-review-list-name-line-name">{review.name}</p>
+              <p className="host-review-list-name-line-date">{review.date}</p>
             </div>
-            <p>{review.text}</p>
+            <p className="host-review-list-text">{review.text}</p>
             <hr></hr>
           </div>
         );

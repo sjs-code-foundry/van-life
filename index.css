@@ -879,6 +879,11 @@ footer {
 
 /* - Host Review List - */
 
+.host-reviews-container > h2 {
+    font-size: 1.125rem;
+    line-height: 1.27em;
+}
+
 .host-review-list {
     display: flex;
     flex-direction: column;
@@ -886,6 +891,27 @@ footer {
 
 .host-review-list-star-blank {
     filter: grayscale(1);
+}
+
+.host-review-list-name-line {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5em;
+}
+
+.host-review-list-name-line-name {
+    font-weight: 700;
+}
+
+.host-review-list-name-line-date {
+    color: #8c8c8c;
+    font-weight: 600;
+}
+
+.host-review-list-text {
+    font-weight: 500;
+    line-height: 1.3875em;
 }
 
 /*** 404 NOT FOUND PAGE ***/
