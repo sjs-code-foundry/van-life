@@ -224,168 +224,168 @@ createServer({
     server.create("transaction", {
       id: "19",
       hostId: "456",
-      date: "2022-07-13",
+      date: "2022-08-13",
       amount: 1000,
       currency: "USD",
     });
     server.create("transaction", {
       id: "20",
       hostId: "456",
-      date: "2022-07-15",
+      date: "2022-08-15",
       amount: 1200,
       currency: "USD",
     });
     server.create("transaction", {
       id: "21",
       hostId: "456",
-      date: "2022-07-22",
+      date: "2022-08-22",
       amount: 500,
       currency: "USD",
     });
     server.create("transaction", {
       id: "22",
       hostId: "456",
-      date: "2022-07-29",
+      date: "2022-08-29",
       amount: 1200,
       currency: "USD",
     });
     server.create("transaction", {
       id: "23",
       hostId: "456",
-      date: "2022-08-09",
+      date: "2022-09-09",
       amount: 600,
       currency: "USD",
     });
     server.create("transaction", {
       id: "24",
       hostId: "456",
-      date: "2022-08-19",
+      date: "2022-09-19",
       amount: 900,
       currency: "USD",
     });
     server.create("transaction", {
       id: "25",
       hostId: "456",
-      date: "2022-09-01",
+      date: "2022-10-01",
       amount: 800,
       currency: "USD",
     });
     server.create("transaction", {
       id: "26",
       hostId: "456",
-      date: "2022-09-09",
+      date: "2022-10-09",
       amount: 1200,
       currency: "USD",
     });
     server.create("transaction", {
       id: "27",
       hostId: "456",
-      date: "2022-09-14",
+      date: "2022-10-14",
       amount: 660,
       currency: "USD",
     });
     server.create("transaction", {
       id: "28",
       hostId: "456",
-      date: "2022-09-25",
+      date: "2022-10-25",
       amount: 1250,
       currency: "USD",
     });
     server.create("transaction", {
       id: "29",
       hostId: "456",
-      date: "2022-10-13",
+      date: "2022-11-13",
       amount: 600,
       currency: "USD",
     });
     server.create("transaction", {
       id: "30",
       hostId: "456",
-      date: "2022-10-24",
+      date: "2022-11-24",
       amount: 1200,
       currency: "USD",
     });
     server.create("transaction", {
       id: "31",
       hostId: "789",
-      date: "2022-07-11",
+      date: "2022-08-11",
       amount: 900,
       currency: "USD",
     });
     server.create("transaction", {
       id: "32",
       hostId: "789",
-      date: "2022-07-12",
+      date: "2022-08-12",
       amount: 800,
       currency: "USD",
     });
     server.create("transaction", {
       id: "33",
       hostId: "789",
-      date: "2022-07-24",
+      date: "2022-08-24",
       amount: 900,
       currency: "USD",
     });
     server.create("transaction", {
       id: "34",
       hostId: "789",
-      date: "2022-07-30",
+      date: "2022-08-30",
       amount: 1150,
       currency: "USD",
     });
     server.create("transaction", {
       id: "35",
       hostId: "789",
-      date: "2022-08-07",
+      date: "2022-09-07",
       amount: 600,
       currency: "USD",
     });
     server.create("transaction", {
       id: "36",
       hostId: "789",
-      date: "2022-08-18",
+      date: "2022-09-18",
       amount: 1200,
       currency: "USD",
     });
     server.create("transaction", {
       id: "37",
       hostId: "789",
-      date: "2022-09-02",
+      date: "2022-10-02",
       amount: 500,
       currency: "USD",
     });
     server.create("transaction", {
       id: "38",
       hostId: "789",
-      date: "2022-09-08",
+      date: "2022-10-08",
       amount: 1500,
       currency: "USD",
     });
     server.create("transaction", {
       id: "39",
       hostId: "789",
-      date: "2022-09-14",
+      date: "2022-10-14",
       amount: 1220,
       currency: "USD",
     });
     server.create("transaction", {
       id: "40",
       hostId: "789",
-      date: "2022-09-23",
+      date: "2022-10-23",
       amount: 670,
       currency: "USD",
     });
     server.create("transaction", {
       id: "41",
       hostId: "789",
-      date: "2022-10-15",
+      date: "2022-11-15",
       amount: 800,
       currency: "USD",
     });
     server.create("transaction", {
       id: "42",
       hostId: "789",
-      date: "2022-10-26",
+      date: "2022-11-26",
       amount: 1100,
       currency: "USD",
     });
@@ -429,6 +429,71 @@ createServer({
       rating: 4,
       name: "Kilroy",
       text: "This review validates the sorting function.  Well done if you can see it in the right place!",
+    });
+    server.create("review", {
+      id: "6",
+      hostId: "456",
+      date: "2022-12-03",
+      rating: 4,
+      name: "Maggie",
+      text: "A true luxury experience!  Thoroughly reccommended!  Only missing some diesel when we set off.",
+    });
+    server.create("review", {
+      id: "7",
+      hostId: "456",
+      date: "2022-12-01",
+      rating: 4,
+      name: "Rufus",
+      text: "Being 6ft 7in, I struggle to fit in most vans, but not this one!  Could use a service, though.",
+    });
+    server.create("review", {
+      id: "8",
+      hostId: "456",
+      date: "2022-11-16",
+      rating: 3,
+      name: "Mavis",
+      text: "Hob was stained and rusted from repeated use, I expect better for $100 a day.",
+    });
+    server.create("review", {
+      id: "9",
+      hostId: "456",
+      date: "2022-11-01",
+      rating: 4,
+      name: "Morgan",
+      text: "I really shouldn't be here, if I am, examine the date filtering in your code.",
+    });
+
+    server.create("review", {
+      id: "10",
+      hostId: "789",
+      date: "2022-12-05",
+      rating: 5,
+      name: "Bella",
+      text: "Dreamfinder was something I previously thought impossible, a budget van that even a 6ft 3in amazon like myself can stand up in!  Couldn't be happier.",
+    });
+    server.create("review", {
+      id: "11",
+      hostId: "789",
+      date: "2022-12-03",
+      rating: 5,
+      name: "Magnus",
+      text: "Never had so much fun for so little!",
+    });
+    server.create("review", {
+      id: "12",
+      hostId: "789",
+      date: "2022-11-13",
+      rating: 5,
+      name: "Harold",
+      text: "Fun fact: My grandfather captained an actual heavy cruiser in the Far East during World War Two.  I think he would approve of Cruiser.",
+    });
+    server.create("review", {
+      id: "13",
+      hostId: "789",
+      date: "2022-11-02",
+      rating: 4,
+      name: "Gordon",
+      text: "Something's not working right if my review is showing up, examine the date filtering.",
     });
   },
 

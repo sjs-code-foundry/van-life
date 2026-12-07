@@ -96,9 +96,28 @@ export default function Income(props) {
         return arr;
       }
 
+      function getTotalFromTimePeriod() {
+        const viewPeriodDays = 30;
+
+        const cutOff = props.today.subtract({ days: viewPeriodDays });
+
+        let total = 0;
+
+        for (let i in data) {
+          const dpDate = Temporal.PlainDate.from(data[i].date);
+
+          if (dpDate.since(cutOff).days > 0) {
+            total += data[i].amount;
+          }
+        }
+
+        return total;
+      }
+
       return {
         chartData: groupTransactionsByMonth(),
         transactionList: findTransactionsFromTimePeriod(),
+        total: getTotalFromTimePeriod(),
       };
     } else {
       return { chartData: null, transactionList: null };
@@ -148,7 +167,7 @@ export default function Income(props) {
     <div className="host-income-container">
       <h1>Income</h1>
       <PeriodDisplay />
-      <h2 className="host-period-total">$2260</h2>
+      <h2 className="host-period-total">${dataPoints.total}</h2>
       <div className="host-income-graph-container" ref={chartContRef}>
         {chartDims && (
           <BarChart
@@ -159,7 +178,7 @@ export default function Income(props) {
         )}
       </div>
       <div className="host-income-recents-header">
-        <h2>Your transactions (x)</h2>
+        <h2>Your transactions ({dataPoints.transactionList.length})</h2>
         <PeriodDisplay />
       </div>
       <div className="host-income-recents-list">
