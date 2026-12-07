@@ -30,6 +30,7 @@ export default function Login(props) {
         console.log(data);
         props.setAuth(true);
         localStorage.setItem("loggedin", true);
+        localStorage.setItem("userId", data.user.id);
         navigate(destination, { replace: true });
       } catch (err) {
         setError(err);

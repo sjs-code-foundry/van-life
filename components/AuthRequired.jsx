@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useLocation, Navigate, Outlet } from "react-router-dom";
 
 export default function AuthRequired(props) {

@@ -82,6 +82,18 @@ createServer({
       password: "p123",
       name: "Bob",
     });
+    server.create("user", {
+      id: "456",
+      email: "c@c.com",
+      password: "p456",
+      name: "Carl",
+    });
+    server.create("user", {
+      id: "789",
+      email: "d@d.com",
+      password: "p789",
+      name: "Dave",
+    });
 
     server.create("transaction", {
       id: "1",
@@ -209,6 +221,174 @@ createServer({
       amount: 720,
       currency: "USD",
     });
+    server.create("transaction", {
+      id: "19",
+      hostId: "456",
+      date: "2022-07-13",
+      amount: 1000,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "20",
+      hostId: "456",
+      date: "2022-07-15",
+      amount: 1200,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "21",
+      hostId: "456",
+      date: "2022-07-22",
+      amount: 500,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "22",
+      hostId: "456",
+      date: "2022-07-29",
+      amount: 1200,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "23",
+      hostId: "456",
+      date: "2022-08-09",
+      amount: 600,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "24",
+      hostId: "456",
+      date: "2022-08-19",
+      amount: 900,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "25",
+      hostId: "456",
+      date: "2022-09-01",
+      amount: 800,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "26",
+      hostId: "456",
+      date: "2022-09-09",
+      amount: 1200,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "27",
+      hostId: "456",
+      date: "2022-09-14",
+      amount: 660,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "28",
+      hostId: "456",
+      date: "2022-09-25",
+      amount: 1250,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "29",
+      hostId: "456",
+      date: "2022-10-13",
+      amount: 600,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "30",
+      hostId: "456",
+      date: "2022-10-24",
+      amount: 1200,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "31",
+      hostId: "789",
+      date: "2022-07-11",
+      amount: 900,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "32",
+      hostId: "789",
+      date: "2022-07-12",
+      amount: 800,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "33",
+      hostId: "789",
+      date: "2022-07-24",
+      amount: 900,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "34",
+      hostId: "789",
+      date: "2022-07-30",
+      amount: 1150,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "35",
+      hostId: "789",
+      date: "2022-08-07",
+      amount: 600,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "36",
+      hostId: "789",
+      date: "2022-08-18",
+      amount: 1200,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "37",
+      hostId: "789",
+      date: "2022-09-02",
+      amount: 500,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "38",
+      hostId: "789",
+      date: "2022-09-08",
+      amount: 1500,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "39",
+      hostId: "789",
+      date: "2022-09-14",
+      amount: 1220,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "40",
+      hostId: "789",
+      date: "2022-09-23",
+      amount: 670,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "41",
+      hostId: "789",
+      date: "2022-10-15",
+      amount: 800,
+      currency: "USD",
+    });
+    server.create("transaction", {
+      id: "42",
+      hostId: "789",
+      date: "2022-10-26",
+      amount: 1100,
+      currency: "USD",
+    });
 
     server.create("review", {
       id: "1",
@@ -269,27 +449,31 @@ createServer({
     });
 
     this.get("/host/income", (schema, request) => {
-      // Hard-code the hostId for now
-      return schema.transactions.where({ hostId: "123" });
+      // Use localStorage for now
+      const userId = localStorage.getItem("userId");
+      return schema.transactions.where({ hostId: userId });
       // return new Response(400, {}, { error: "Error fetching data" });
     });
 
     this.get("/host/vans", (schema, request) => {
-      // Hard-code the hostId for now
-      return schema.vans.where({ hostId: "123" });
+      // Use localStorage for now
+      const userId = localStorage.getItem("userId");
+      return schema.vans.where({ hostId: userId });
       // return new Response(400, {}, { error: "Error fetching data" });
     });
 
     this.get("/host/vans/:id", (schema, request) => {
-      // Hard-code the hostId for now
+      // Use localStorage for now
+      const userId = localStorage.getItem("userId");
       const id = request.params.id;
-      return schema.vans.where({ id, hostId: "123" });
+      return schema.vans.where({ id, hostId: userId });
       // return new Response(400, {}, { error: "Error fetching data" });
     });
 
     this.get("/host/reviews", (schema, request) => {
-      // Hard-code the hostId for now
-      return schema.reviews.where({ hostId: "123" });
+      // Use localStorage for now
+      const userId = localStorage.getItem("userId");
+      return schema.reviews.where({ hostId: userId });
       // return new Response(400, {}, { error: "Error fetching data" });
     });
 

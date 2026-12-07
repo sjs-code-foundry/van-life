@@ -8,6 +8,7 @@ export default function Header(props) {
   function fakeLogout() {
     props.setAuth(null);
     localStorage.removeItem("loggedin");
+    localStorage.removeItem("userId");
   }
 
   return (
