@@ -17,7 +17,7 @@ export default function RatingsChart(props) {
   const percentages = getPercentages(props.data);
 
   // Define margins and bounds
-  const margin = { top: 0, right: 50, bottom: 0, left: 60 };
+  const margin = { top: 0, right: 50, bottom: 0, left: 50 };
   const boundsWidth = props.width - margin.right - margin.left;
   const boundsHeight = props.height - margin.top - margin.bottom;
 
