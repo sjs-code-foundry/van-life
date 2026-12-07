@@ -6,6 +6,7 @@ import { getReviews } from "../../api";
 import Error from "../../components/Error";
 import PeriodDisplay from "../../components/decoration/PeriodDisplay";
 import RatingsChart from "../../components/data/RatingsChart";
+import StarDisplay from "../../components/data/StarDisplay";
 
 export default function Reviews() {
   const [reviews, setReviews] = useState(null);
@@ -89,6 +90,38 @@ export default function Reviews() {
     }
   }
 
+  function mapReviews(data) {
+    if (data) {
+      let sortedData = data.sort(function (a, b) {
+        const keyA = Temporal.PlainDate.from(a.date);
+        const keyB = Temporal.PlainDate.from(b.date);
+
+        // Compare the two dates
+        if (keyA.since(keyB).days > 0) return -1;
+        if (keyA.since(keyB).days < 0) return 1;
+        return 0;
+      });
+
+      const reviewEls = sortedData.map((review, index) => {
+        return (
+          <div key={index}>
+            {/* <p>Stars go here: {review.rating}</p>*/}
+            <StarDisplay rating={review.rating} />
+            <div>
+              <p>{review.name}</p>
+              <p>{review.date}</p>
+            </div>
+            <p>{review.text}</p>
+            <hr></hr>
+          </div>
+        );
+      });
+      return reviewEls;
+    } else {
+      return <p>No reviews yet.</p>;
+    }
+  }
+
   if (loading) {
     return (
       <div className="host-reviews-container">
@@ -133,7 +166,7 @@ export default function Reviews() {
           />
         )}
       </div>
-      <div className="host-review-list"></div>
+      <div className="host-review-list">{mapReviews(reviews)}</div>
     </div>
   );
 }

@@ -877,9 +877,15 @@ footer {
     fill: #b9b9b9;
 }
 
+/* - Host Review List - */
+
 .host-review-list {
-    border: 1px solid green;
-    height: 10em;
+    display: flex;
+    flex-direction: column;
+}
+
+.host-review-list-star-blank {
+    filter: grayscale(1);
 }
 
 /*** 404 NOT FOUND PAGE ***/

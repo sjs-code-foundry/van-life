@@ -234,14 +234,22 @@ createServer({
       name: "Dave Lister",
       text: "Toilet was destroyed, took me a day to clean.  Otherwise, good enough.",
     });
-    // server.create("review", {
-    //   id: "4",
-    //   hostId: "123",
-    //   date: "2022-11-01",
-    //   rating: 1,
-    //   name: "Kilroy",
-    //   text: "This review exists only to prove the date filtering works.  If you can see it, get that working!",
-    // });
+    server.create("review", {
+      id: "4",
+      hostId: "123",
+      date: "2022-11-01",
+      rating: 1,
+      name: "Kilroy",
+      text: "This review exists only to prove the date filtering works.  If you can see it, get that working!",
+    });
+    server.create("review", {
+      id: "5",
+      hostId: "123",
+      date: "2022-11-29",
+      rating: 4,
+      name: "Kilroy",
+      text: "This review validates the sorting function.  Well done if you can see it!",
+    });
   },
 
   routes() {
