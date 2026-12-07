@@ -108,7 +108,7 @@ export default function Reviews() {
         <PeriodDisplay />
       </div>
       <div className="host-rating-container">
-        <h1>{dataPoints.rating}</h1>
+        <h1>{dataPoints.rating.toFixed(1)}</h1>
         <svg
           width="21"
           height="18"
