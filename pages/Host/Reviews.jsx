@@ -109,7 +109,13 @@ export default function Reviews() {
             <StarDisplay rating={review.rating} />
             <div className="host-review-list-name-line">
               <p className="host-review-list-name-line-name">{review.name}</p>
-              <p className="host-review-list-name-line-date">{review.date}</p>
+              <p className="host-review-list-name-line-date">
+                {Temporal.PlainDate.from(review.date).toLocaleString("en-us", {
+                  year: "numeric",
+                  month: "long",
+                  day: "numeric",
+                })}
+              </p>
             </div>
             <p className="host-review-list-text">{review.text}</p>
             <hr></hr>
