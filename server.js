@@ -248,7 +248,7 @@ createServer({
       date: "2022-11-29",
       rating: 4,
       name: "Kilroy",
-      text: "This review validates the sorting function.  Well done if you can see it!",
+      text: "This review validates the sorting function.  Well done if you can see it in the right place!",
     });
   },
 

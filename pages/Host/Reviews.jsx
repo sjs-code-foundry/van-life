@@ -118,7 +118,7 @@ export default function Reviews() {
               </p>
             </div>
             <p className="host-review-list-text">{review.text}</p>
-            <hr></hr>
+            <hr className="host-review-list-divider"></hr>
           </div>
         );
       });

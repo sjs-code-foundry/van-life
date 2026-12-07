@@ -33,5 +33,7 @@ export default function StarDisplay(props) {
     return stars;
   }
 
-  return <div>{renderStars(props.rating)}</div>;
+  return (
+    <div className="host-review-star-display">{renderStars(props.rating)}</div>
+  );
 }

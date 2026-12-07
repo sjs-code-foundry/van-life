@@ -889,6 +889,10 @@ footer {
     flex-direction: column;
 }
 
+.host-review-star-display {
+    margin-top: 0.5em;
+}
+
 .host-review-list-star-blank {
     filter: grayscale(1);
 }
@@ -898,6 +902,10 @@ footer {
     flex-direction: row;
     align-items: center;
     gap: 0.5em;
+}
+
+.host-review-list-name-line > p {
+    margin: 1em 0 0 0;
 }
 
 .host-review-list-name-line-name {
@@ -912,6 +920,10 @@ footer {
 .host-review-list-text {
     font-weight: 500;
     line-height: 1.3875em;
+}
+
+.host-review-list-divider {
+    margin: 1.5em 0;
 }
 
 /*** 404 NOT FOUND PAGE ***/
