@@ -55,7 +55,7 @@ export async function getReviews() {
   const res = await fetch("/api/host/reviews");
   if (!res.ok) {
     throw {
-      message: "Failed to fetch transactions",
+      message: "Failed to fetch reviews",
       statusText: res.statusText,
       status: res.status,
     };

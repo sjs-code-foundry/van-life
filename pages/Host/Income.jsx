@@ -7,7 +7,7 @@ import Error from "../../components/Error";
 import PeriodDisplay from "../../components/decoration/PeriodDisplay";
 import BarChart from "../../components/data/BarChart";
 
-export default function Income() {
+export default function Income(props) {
   const [transactions, setTransactions] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -79,12 +79,9 @@ export default function Income() {
 
       function findTransactionsFromTimePeriod() {
         // Creates an array of transactions from a specified period, back from today's date
-
-        const today = Temporal.PlainDate.from("2022-12-09");
-        // Use static date to ensure data stays in view
         const viewPeriodDays = 30;
 
-        const cutOff = today.subtract({ days: viewPeriodDays });
+        const cutOff = props.today.subtract({ days: viewPeriodDays });
 
         let arr = [];
 

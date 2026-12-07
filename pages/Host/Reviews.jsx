@@ -8,7 +8,7 @@ import PeriodDisplay from "../../components/decoration/PeriodDisplay";
 import RatingsChart from "../../components/data/RatingsChart";
 import StarDisplay from "../../components/data/StarDisplay";
 
-export default function Reviews() {
+export default function Reviews(props) {
   const [reviews, setReviews] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -18,7 +18,6 @@ export default function Reviews() {
   const chartDims = useChartResize(chartContRef);
 
   const dataPoints = getDatapoints(reviews);
-  const today = Temporal.PlainDate.from("2022-12-09"); // Move up to app level for one source of truth
 
   useEffect(() => {
     const controller = new AbortController();
@@ -28,20 +27,10 @@ export default function Reviews() {
       try {
         const data = await getReviews();
 
-        // const filteredData = data.map((dataPoint) => {
-        //   const dpDate = Temporal.PlainDate.from(dataPoint.date);
-
-        //   console.log(today.since(dpDate).days);
-
-        //   if (today.since(dpDate).days < 30) {
-        //     return dataPoint;
-        //   }
-        // });
-
         const filteredData = data.filter((dp) => {
           const dpDate = Temporal.PlainDate.from(dp.date);
 
-          return today.since(dpDate).days < 30;
+          return props.today.since(dpDate).days < 30;
         });
 
         setReviews(filteredData);

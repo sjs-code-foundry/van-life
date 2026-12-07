@@ -24,6 +24,8 @@ function App() {
     convertAuthState(localStorage.getItem("loggedin")),
   );
 
+  const today = Temporal.PlainDate.from("2022-12-09"); // Defined as 9th December 2022 permanently
+
   function convertAuthState(str) {
     if (str === "true") {
       return true;
@@ -44,10 +46,10 @@ function App() {
           <Route element={<AuthRequired auth={auth} />}>
             <Route path="host" element={<HostLayout />}>
               <Route index element={<Dashboard />} />
-              <Route path="income" element={<Income />} />
+              <Route path="income" element={<Income today={today} />} />
               <Route path="vans" element={<HostVans />} />
               <Route path="vans/:id/*" element={<HostVanDetail />} />
-              <Route path="reviews" element={<Reviews />} />
+              <Route path="reviews" element={<Reviews today={today} />} />
             </Route>
           </Route>
           <Route path="*" element={<NotFound />} />
