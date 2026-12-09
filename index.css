@@ -502,9 +502,25 @@ footer {
 
 /* -- Host Dashboard -- */
 
+.host-dashboard-container {
+    color: #161616;
+}
+
 .host-dashboard-income {
-    border: 1px solid red;
-    min-height: 10em;
+    min-height: 14.5em;
+    background-color: #ffead0;
+}
+
+.host-dashboard-income > h1 {
+    padding-top: 1.1em;
+    font-size: 2.25rem;
+    line-height: 0.6111em;
+}
+
+.host-dashboard-income > h2 {
+    margin: 0.33em 0;
+    font-size: 3rem;
+    line-height: 0.792em;
 }
 
 .host-dashboard-bar {
@@ -515,8 +531,8 @@ footer {
 }
 
 .host-dashboard-review {
-    border: 1px solid yellow;
-    min-height: 10em;
+    min-height: 7.0625em;
+    background-color: #ffddb2;
 }
 
 .host-dashboard-review-left {
@@ -987,6 +1003,10 @@ footer {
 }
 
 /*** UTILITY CLASSES ***/
+
+.bold {
+    font-weight: 700;
+}
 
 .container-margin {
     margin: 0 1.681875em;
