@@ -91,7 +91,7 @@ export default function Vans() {
   }
 
   return (
-    <div className="van-list-container">
+    <div className="container-margin">
       <h1>Explore our van options</h1>
       <div className="van-list-filter-btns">
         <button

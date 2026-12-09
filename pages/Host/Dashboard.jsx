@@ -3,7 +3,7 @@ import { Outlet } from "react-router-dom";
 export default function Dashboard() {
   return (
     <>
-      <div className="host-dashboard-container">
+      <div className="container-margin">
         <div className="host-dashboard-income">
           <h1>Welcome, [name]!</h1>
         </div>

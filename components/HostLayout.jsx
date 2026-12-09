@@ -3,7 +3,7 @@ import { NavLink, Outlet } from "react-router-dom";
 export default function HostLayout() {
   return (
     <>
-      <nav className="host-nav">
+      <nav className="host-nav container-margin">
         <NavLink
           to="/host"
           end

@@ -2,7 +2,7 @@ export default function Error(props) {
   const err = props.error;
 
   return (
-    <div className="error-container">
+    <div className="container-margin">
       <h1>Error loading vans</h1>
       <div>
         <h2 aria-live="assertive">Error message: {err.message}</h2>

@@ -153,7 +153,7 @@ export default function Income(props) {
 
   if (loading) {
     return (
-      <div className="van-list-container">
+      <div className="host-income-container container-margin">
         <h1 aria-live="polite">Loading...</h1>
       </div>
     );
@@ -164,7 +164,7 @@ export default function Income(props) {
   }
 
   return (
-    <div className="host-income-container">
+    <div className="host-income-container container-margin">
       <h1>Income</h1>
       <PeriodDisplay />
       <h2 className="host-period-total">${dataPoints.total}</h2>

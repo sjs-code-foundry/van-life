@@ -282,10 +282,6 @@ footer {
 
 /* --- Van Listings --- */
 
-.van-list-container {
-    margin: 0 1.681875em;
-}
-
 .van-list-filter-btns {
     display: flex;
     flex-direction: row;
@@ -300,7 +296,7 @@ footer {
     border: none;
 }
 
-.van-list-container .van-grid {
+.van-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, 14.326875em);
     gap: 2.118125em;
@@ -423,20 +419,12 @@ footer {
     display: flex;
     flex-direction: column;
     align-items: start;
-
-    margin: 0 1.625em;
 }
-
-/*.van-detail > h1,
-.van-detail > p {
-    margin: 0;
-}*/
 
 .van-detail > img {
     width: 100%;
     min-width: 20em;
     max-width: 31.125em;
-    /*height: 31.125em;*/
 }
 
 .van-detail > .van-type {
@@ -490,8 +478,6 @@ footer {
 .host-nav {
     display: flex;
     gap: 1.8125em;
-
-    margin: 0 1.625em;
 }
 
 .host-nav > a {
@@ -516,10 +502,6 @@ footer {
 
 /* -- Host Dashboard -- */
 
-.host-dashboard-container {
-    margin: 0 1.681875em;
-}
-
 .host-dashboard-income {
     border: 1px solid red;
     height: 10em;
@@ -538,8 +520,6 @@ footer {
 /* -- Host Income -- */
 
 .host-income-container {
-    margin: 0 1.681875em;
-
     color: #161616;
 }
 
@@ -832,8 +812,6 @@ footer {
 /* -- Host Reviews -- */
 
 .host-reviews-container {
-    margin: 0 1.681875em;
-
     color: #161616;
 }
 
@@ -977,16 +955,16 @@ footer {
 
 /*** ERROR HANDLING ***/
 
-.error-container {
-    margin: 0 1.681875em;
-}
-
 .login-error-text {
     color: red;
     font-weight: 700;
 }
 
 /*** UTILITY CLASSES ***/
+
+.container-margin {
+    margin: 0 1.681875em;
+}
 
 .shimmer {
     background: linear-gradient(135deg, #5e5e5e, #000000, #5e5e5e);

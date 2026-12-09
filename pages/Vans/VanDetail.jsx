@@ -48,7 +48,7 @@ export default function VanDetail() {
 
   return (
     details && (
-      <div className="van-detail">
+      <div className="van-detail container-margin">
         <BackBtn state={location.state} />
         <img
           src={details.imageUrl}

@@ -136,7 +136,7 @@ export default function Reviews(props) {
 
   if (loading) {
     return (
-      <div className="host-reviews-container">
+      <div className="host-reviews-container container-margin">
         <h1 aria-live="polite">Loading...</h1>
       </div>
     );
@@ -147,7 +147,7 @@ export default function Reviews(props) {
   }
 
   return (
-    <div className="host-reviews-container">
+    <div className="host-reviews-container container-margin">
       <div className="host-reviews-header">
         <h1>Your reviews</h1>
         <PeriodDisplay />
