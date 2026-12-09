@@ -114,7 +114,7 @@ export default function Dashboard(props) {
     <>
       <div className="host-dashboard-container">
         <div className="host-dashboard-income container-padding">
-          <h1>Welcome, [name]!</h1>
+          <h1>Welcome, {localStorage.getItem("name")}!</h1>
           <div className="host-dashboard-bar">
             <PeriodDisplay prefix="Income" />
             <Link className="host-dashboard-link" to="income">
