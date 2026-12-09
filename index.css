@@ -531,6 +531,8 @@ footer {
 }
 
 .host-dashboard-review {
+    align-content: center;
+
     min-height: 7.0625em;
     background-color: #ffddb2;
 }
