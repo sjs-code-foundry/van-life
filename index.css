@@ -549,7 +549,6 @@ footer {
 }
 
 .host-dashboard-vans {
-    border: 1px solid green;
     min-height: 10em;
 }
 
@@ -559,6 +558,34 @@ footer {
     align-items: center;
     justify-content: space-between;
     gap: 1em;
+
+    padding-bottom: 3em;
+}
+
+.host-dashboard-vans-list > .host-van {
+    width: 100%;
+}
+
+.host-dashboard-vans-list > .host-van > a {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.85em;
+
+    height: 5.1em;
+    padding: 0 1.2em;
+
+    border-radius: 0.3em;
+
+    background-color: #ffffff;
+
+    color: #161616;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.host-dashboard-vans-list > .host-van > a:hover {
+    background-color: lightgrey;
 }
 
 /* -- Host Income -- */
