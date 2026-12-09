@@ -514,7 +514,28 @@ footer {
     color: #161616;
 }
 
-/* --- Host Income --- */
+/* -- Host Dashboard -- */
+
+.host-dashboard-container {
+    margin: 0 1.681875em;
+}
+
+.host-dashboard-income {
+    border: 1px solid red;
+    height: 10em;
+}
+
+.host-dashboard-review {
+    border: 1px solid yellow;
+    height: 10em;
+}
+
+.host-dashboard-vans {
+    border: 1px solid green;
+    height: 10em;
+}
+
+/* -- Host Income -- */
 
 .host-income-container {
     margin: 0 1.681875em;
