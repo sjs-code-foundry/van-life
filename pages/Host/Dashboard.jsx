@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { Outlet } from "react-router-dom";
 
 import { getTransactions, getReviews, getVans } from "../../api";
@@ -116,7 +117,9 @@ export default function Dashboard(props) {
           <h1>Welcome, [name]!</h1>
           <div className="host-dashboard-bar">
             <PeriodDisplay prefix="Income" />
-            <p>Details</p>
+            <Link className="host-dashboard-link" to="income">
+              Details
+            </Link>
           </div>
           <h2>${transactions ? getTotalFromTimePeriod(transactions) : "0"}</h2>
         </div>
@@ -145,13 +148,17 @@ export default function Dashboard(props) {
                 </p>
               </div>
             </div>
-            <p>Details</p>
+            <Link className="host-dashboard-link" to="reviews">
+              Details
+            </Link>
           </div>
         </div>
         <div className="host-dashboard-vans container-padding">
           <div className="host-dashboard-bar">
             <h2>Your listed vans</h2>
-            <p>View all</p>
+            <Link className="host-dashboard-link" to="vans">
+              View all
+            </Link>
           </div>
           <div className="host-dashboard-vans-list">{mapVans()}</div>
         </div>

@@ -506,6 +506,20 @@ footer {
     color: #161616;
 }
 
+.host-dashboard-link {
+    color: #161616;
+    line-height: 1.375em;
+    text-decoration: none;
+}
+
+.host-dashboard-link:hover {
+    text-decoration: underline;
+}
+
+.host-dashboard-link:active {
+    color: red;
+}
+
 .host-dashboard-income {
     min-height: 14.5em;
     background-color: #ffead0;
