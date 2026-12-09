@@ -4,7 +4,7 @@ export default function HostVan(props) {
   return (
     <div className="host-van">
       <Link
-        to={`${props.id}`}
+        to={props.dashboard ? "." : `${props.id}`}
         aria-label={`View host-specific details for ${props.name}, priced at ${props.rate} per day.`}
       >
         <img
@@ -15,6 +15,7 @@ export default function HostVan(props) {
           <p>{props.name}</p>
           <p className="host-van-name-area-rate">${props.rate}/day</p>
         </div>
+        {props.dashboard ? <p className="host-van-edit">Edit</p> : null}
       </Link>
     </div>
   );

@@ -776,6 +776,13 @@ footer {
     font-weight: 500;
 }
 
+.host-van-edit {
+    margin-left: auto;
+
+    font-size: 1rem;
+    font-weight: 500;
+}
+
 /* - Host Van Details - */
 
 .host-van-detail-wrapper {

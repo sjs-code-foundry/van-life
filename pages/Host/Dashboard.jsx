@@ -43,6 +43,7 @@ export default function Dashboard() {
             name={van.name}
             rate={van.price}
             type={van.type}
+            dashboard={true}
           ></HostVan>
         );
       });
