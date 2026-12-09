@@ -45,7 +45,7 @@ function App() {
           <Route path="vans/:id" element={<VanDetail />} />
           <Route element={<AuthRequired auth={auth} />}>
             <Route path="host" element={<HostLayout />}>
-              <Route index element={<Dashboard />} />
+              <Route index element={<Dashboard today={today} />} />
               <Route path="income" element={<Income today={today} />} />
               <Route path="vans" element={<HostVans />} />
               <Route path="vans/:id/*" element={<HostVanDetail />} />

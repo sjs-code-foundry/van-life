@@ -1,13 +1,15 @@
 import { useState, useEffect } from "react";
 import { Outlet } from "react-router-dom";
 
-import { getVans } from "../../api";
+import { getTransactions, getReviews, getVans } from "../../api";
 
 import Error from "../../components/Error";
 import PeriodDisplay from "../../components/decoration/PeriodDisplay";
 import HostVan from "../../components/HostVan";
 
-export default function Dashboard() {
+export default function Dashboard(props) {
+  const [transactions, setTransactions] = useState(null);
+  const [reviews, setReviews] = useState(null);
   const [vans, setVans] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -18,8 +20,13 @@ export default function Dashboard() {
     async function loadVans() {
       setLoading(true);
       try {
-        const data = await getVans(true);
-        setVans(data);
+        const transactionData = await getTransactions();
+        const reviewData = await getReviews();
+        const vanData = await getVans(true);
+
+        setTransactions(transactionData);
+        setReviews(reviewData);
+        setVans(vanData);
       } catch (err) {
         setError(err);
       } finally {
@@ -31,6 +38,43 @@ export default function Dashboard() {
 
     return () => controller.abort();
   }, []);
+
+  function getTotalFromTimePeriod(data) {
+    const viewPeriodDays = 30;
+
+    const cutOff = props.today.subtract({ days: viewPeriodDays });
+
+    let total = 0;
+
+    for (let i in data) {
+      const dpDate = Temporal.PlainDate.from(data[i].date);
+
+      if (dpDate.since(cutOff).days > 0) {
+        total += data[i].amount;
+      }
+    }
+
+    return total;
+  }
+
+  function getRating(data) {
+    const filteredData = data.filter((dp) => {
+      const dpDate = Temporal.PlainDate.from(dp.date);
+
+      return props.today.since(dpDate).days < 30;
+    });
+
+    const length = filteredData.length;
+    let sumOfRatings = 0;
+
+    for (let i in filteredData) {
+      sumOfRatings += filteredData[i].rating;
+    }
+
+    const rating = sumOfRatings / length;
+
+    return rating.toFixed(1);
+  }
 
   function mapVans() {
     if (vans) {
@@ -74,7 +118,7 @@ export default function Dashboard() {
             <PeriodDisplay prefix="Income" />
             <p>Details</p>
           </div>
-          <h2>$3300</h2>
+          <h2>${transactions ? getTotalFromTimePeriod(transactions) : "0"}</h2>
         </div>
         <div className="host-dashboard-review container-padding">
           <div className="host-dashboard-bar">
@@ -94,7 +138,10 @@ export default function Dashboard() {
                   />
                 </svg>
                 <p>
-                  <span className="bold">5.0</span>/5
+                  <span className="bold">
+                    {reviews ? getRating(reviews) : "0"}
+                  </span>
+                  /5
                 </p>
               </div>
             </div>
