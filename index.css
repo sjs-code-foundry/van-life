@@ -504,17 +504,43 @@ footer {
 
 .host-dashboard-income {
     border: 1px solid red;
-    height: 10em;
+    min-height: 10em;
+}
+
+.host-dashboard-bar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
 }
 
 .host-dashboard-review {
     border: 1px solid yellow;
-    height: 10em;
+    min-height: 10em;
+}
+
+.host-dashboard-review-left {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1em;
+}
+
+.host-dashboard-review-star {
+    gap: 0.5em;
 }
 
 .host-dashboard-vans {
     border: 1px solid green;
-    height: 10em;
+    min-height: 10em;
+}
+
+.host-dashboard-vans-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
 }
 
 /* -- Host Income -- */
@@ -964,6 +990,10 @@ footer {
 
 .container-margin {
     margin: 0 1.681875em;
+}
+
+.container-padding {
+    padding: 0 1.681875em;
 }
 
 .shimmer {
